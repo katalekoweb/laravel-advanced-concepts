@@ -2,6 +2,11 @@
 
 namespace App\Providers;
 
+use App\Http\Controllers\TransactionController;
+use App\Interfaces\TransactionRepositoryInterface;
+use App\Libs\CustomClass;
+use App\Repositories\TransactionRepository;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        
     }
 
     /**
@@ -19,6 +24,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // dd($this->app);
+        View::composer("*", function ($view) {
+            $view->with("name", 'Julian Kataleko');
+        });
     }
 }
